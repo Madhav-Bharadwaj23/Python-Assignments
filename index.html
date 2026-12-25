@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Madhav Bharadwaj's Python programming assignments and browser-based runner." />
+  <title>Python Lab | Madhav Bharadwaj</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080d12;--panel:#0d151d;--panel2:#101c26;--line:#20313d;--text:#e6edf3;--muted:#8293a2;--green:#39d98a;--cyan:#54c7ec;--orange:#ffb86b;--red:#ff6b6b}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 75% -15%,#123044 0,transparent 42%),var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
+    button,input,textarea{font:inherit} .topbar{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#080d12dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+    .brand{display:flex;gap:11px;align-items:center;font-weight:700;letter-spacing:.3px}.brand-mark{width:34px;height:34px;border:1px solid #286b55;border-radius:9px;display:grid;place-items:center;color:var(--green);font-family:'Fira Code';font-size:17px;background:#0c211b}.status{font:12px 'Fira Code';color:var(--green);border:1px solid #235640;background:#0c211b;padding:7px 10px;border-radius:30px}
+    .hero{max-width:1320px;margin:0 auto;padding:54px 5% 32px}.eyebrow{font:12px 'Fira Code';color:var(--green);letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;margin:14px 0 12px;letter-spacing:-2px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:650px;line-height:1.7;margin:0}.stats{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.stat{border:1px solid var(--line);background:#0d151dcc;border-radius:10px;padding:12px 16px;min-width:125px}.stat strong{display:block;font:600 20px 'Fira Code';color:var(--green)}.stat small{color:var(--muted);font-size:11px}
+    .layout{max-width:1320px;margin:0 auto;padding:0 5% 60px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:20px}.sidebar,.workspace{border:1px solid var(--line);background:#0c141c;border-radius:14px;overflow:hidden}.side-head{padding:17px;border-bottom:1px solid var(--line)}.side-head h2{font-size:14px;margin:0 0 12px}.search{width:100%;background:#080e14;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--text);outline:none;font:12px 'Fira Code'}.search:focus,textarea:focus{border-color:#2d9b72}.assignment-list{padding:8px;max-height:650px;overflow:auto}.assignment{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);padding:11px 10px;border-radius:8px;cursor:pointer;transition:.18s}.assignment:hover{background:#12212a;color:var(--text)}.assignment.active{background:#10271f;border-color:#205a43;color:var(--text)}.num{font:12px 'Fira Code';color:var(--green);width:24px}.a-title{font-size:12px;line-height:1.35}.workspace{min-width:0}.workspace-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.crumb{font:11px 'Fira Code';color:var(--muted)}.crumb span{color:var(--green)}.workspace-head h2{font-size:19px;margin:7px 0 0}.tag{font:10px 'Fira Code';color:var(--cyan);border:1px solid #24546a;background:#0c202a;border-radius:5px;padding:6px 8px}.description{padding:14px 20px;color:var(--muted);font-size:13px;line-height:1.6;border-bottom:1px solid var(--line)}
+    .section-head{padding:12px 16px;background:#101a23;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font:11px 'Fira Code';color:#a7b6c2}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#42515e}.editor-wrap{padding:14px}.editor{width:100%;min-height:330px;resize:vertical;background:#080e14;color:#d7e2eb;border:1px solid #1d2b36;border-radius:8px;padding:16px;font:12px/1.7 'Fira Code',monospace;tab-size:4;outline:none;white-space:pre;overflow:auto}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:0 14px 15px}.btn{border:1px solid var(--line);background:#14212b;color:var(--text);padding:9px 14px;border-radius:7px;font-size:12px;cursor:pointer}.btn:hover{border-color:#3a6473}.btn.run{background:var(--green);color:#062015;border-color:var(--green);font-weight:700}.btn.run:disabled{opacity:.55;cursor:wait}.hint{font-size:11px;color:var(--muted);margin-left:auto}.output{margin:0 14px 16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}.output .section-head{background:#0b1117}.output pre{margin:0;min-height:125px;max-height:340px;overflow:auto;padding:15px;background:#05090d;color:#b8f7d5;font:12px/1.7 'Fira Code',monospace;white-space:pre-wrap;word-break:break-word}.output pre.error{color:#ff9292}.footer{text-align:center;color:#627382;font:11px 'Fira Code';padding:20px 10px 30px}.empty{color:var(--muted);font-size:12px;padding:18px;text-align:center}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.assignment-list{max-height:260px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:38px}.hint{width:100%;margin:0}}
+    @media(max-width:480px){.assignment-list{grid-template-columns:1fr}.topbar{padding:0 4%}.hero,.layout{padding-left:4%;padding-right:4%}.editor{min-height:290px;font-size:11px}.workspace-head{padding:14px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">&gt;_</div><span>madhav<span style="color:var(--green)">.py</span></span></div>
+    <div class="status">● PYTHON LAB / ONLINE</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">// BCA · Python Programming</div>
+    <h1>My Python <span>Assignments.</span></h1>
+    <p>A collection of my college Python programming work. Explore the source code, make changes, provide input and run supported programs directly in your browser.</p>
+    <div class="stats">
+      <div class="stat"><strong>20</strong><small>ASSIGNMENTS</small></div>
+      <div class="stat"><strong>PY</strong><small>PROGRAMMING LANGUAGE</small></div>
+      <div class="stat"><strong>RUN</strong><small>IN-BROWSER EXECUTION</small></div>
+    </div>
+  </section>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-head"><h2>▸ ASSIGNMENT DIRECTORY</h2><input id="search" class="search" placeholder="Search assignments..." autocomplete="off"></div>
+      <nav id="assignmentList" class="assignment-list" aria-label="Assignments"></nav>
+    </aside>
+    <section class="workspace">
+      <div class="workspace-head"><div><div class="crumb">PYTHON_LAB / <span id="crumb">ASSIGNMENT_01</span></div><h2 id="title">Electricity Bill Calculator</h2></div><div class="tag">.PY SOURCE</div></div>
+      <div id="description" class="description">Calculate an electricity bill using unit slabs and meter charges.</div>
+      <div class="section-head"><span>● SOURCE_CODE</span><span id="fileName">Assignment1.py</span></div>
+      <div class="editor-wrap"><textarea id="code" class="editor" spellcheck="false" aria-label="Python source code" placeholder="# Select an assignment to load its Python source code"></textarea></div>
+      <div class="actions"><button id="runBtn" class="btn run">▶ Run Python</button><button id="reloadBtn" class="btn">↻ Reload original</button><button id="clearBtn" class="btn">Clear output</button><span class="hint">Tip: input() will ask for values in a popup.</span></div>
+      <div class="output"><div class="section-head"><span>● TERMINAL_OUTPUT</span><span id="runStatus">READY</span></div><pre id="output">// Select an assignment and press Run Python.
+// Your program output will appear here.</pre></div>
+    </section>
+  </main>
+  <footer class="footer">DESIGNED & BUILT BY MADHAV BHARADWAJ · PYTHON ASSIGNMENT PORTFOLIO</footer>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+  <script>
+    // Keep the original files in: assignments/Assignment1.py ... assignments/Assignment20.py
+    const assignments = [
+      [1,"Electricity Bill Calculator","Calculate an electricity bill using unit slabs and meter charges."],
+      [2,"Five-Digit Number Validation","Validate a five-digit number and perform the operations in your program."],
+      [3,"Prime Number Calculator","Check whether an entered number is prime."],
+      [4,"String Operations","Explore string case conversion, word lengths and other string operations."],
+      [5,"Number Pattern Printing","Print different number and character patterns using loops."],
+      [6,"List Patterns","Create visual patterns from list values."],
+      [7,"Shift Zeros to the End","Move zero values to the end of a list."],
+      [8,"Reverse Each Word","Reverse the characters of each word while keeping word positions."],
+      [9,"Rotate List by K Positions","Take list values and rotate the list by a given number of positions."],
+      [10,"Count Words and Sum Numbers","Count words and calculate the sum of numeric values in a string."],
+      [11,"Regex Validator","Validate email addresses, mobile numbers and passwords using regular expressions."],
+      [12,"Student Details Using Dictionary","Display student records and related details stored in a dictionary."],
+      [13,"List Operations","Find duplicates, missing elements, sort values and rotate a list."],
+      [14,"Character Positions","Display alphabet positions for characters in an entered string."],
+      [15,"Student Record File Handling","Insert, display and search student records using a text-file format."],
+      [16,"State, City and Pincode Records","Add, display and search state, city and pincode records using file handling."],
+      [17,"Swastik Pattern","Print a Swastik pattern using nested loops."],
+      [18,"Butterfly Pattern","Print a butterfly pattern using nested loops."],
+      [19,"Random Password Generator","Generate a random password using letters, digits and symbols."],
+      [20,"Decimal to Binary Converter","Convert a decimal number into its binary representation."]
+    ].map(([number,title,description])=>({number,title,description,file:`Assignment${number}.py`}));
+
+    const listEl=document.getElementById('assignmentList');
+    const searchEl=document.getElementById('search');
+    const codeEl=document.getElementById('code');
+    const outputEl=document.getElementById('output');
+    const runBtn=document.getElementById('runBtn');
+    let selected=assignments[0];
+    let pyodide=null;
+    let pyodidePromise=null;
+
+    function renderList(filter=''){
+      listEl.innerHTML='';
+      const filtered=assignments.filter(a=>(a.title+' '+a.file+' '+a.number).toLowerCase().includes(filter.toLowerCase()));
+      if(!filtered.length){listEl.innerHTML='<div class="empty">No assignments found.</div>';return;}
+      filtered.forEach(a=>{
+        const btn=document.createElement('button');
+        btn.className='assignment'+(selected.number===a.number?' active':'');
+        btn.innerHTML=`<span class="num">${String(a.number).padStart(2,'0')}</span><span class="a-title"></span>`;
+        btn.querySelector('.a-title').textContent=a.title;
+        btn.addEventListener('click',()=>selectAssignment(a));
+        listEl.appendChild(btn);
+      });
+    }
+    function setOutput(text,isError=false){outputEl.textContent=text;outputEl.classList.toggle('error',isError);}
+    async function selectAssignment(a){
+      selected=a;renderList(searchEl.value);
+      document.getElementById('title').textContent=a.title;
+      document.getElementById('description').textContent=a.description;
+      document.getElementById('crumb').textContent=`ASSIGNMENT_${String(a.number).padStart(2,'0')}`;
+      document.getElementById('fileName').textContent=a.file;
+      document.getElementById('runStatus').textContent='LOADING SOURCE';
+      setOutput('// Loading '+a.file+' ...');
+      try{
+        const response=await fetch(`assignments/${a.file}`);
+        if(!response.ok) throw new Error(`Could not find assignments/${a.file} (HTTP ${response.status}). Upload your .py files into an "assignments" folder in the repository.`);
+        codeEl.value=await response.text();
+        document.getElementById('runStatus').textContent='SOURCE LOADED';
+        setOutput('// Source loaded. Press Run Python to execute it.');
+      }catch(err){codeEl.value='';document.getElementById('runStatus').textContent='SOURCE NOT FOUND';setOutput('// '+err.message,true);}
+    }
+    async function getPyodide(){
+      if(pyodide)return pyodide;
+      if(!pyodidePromise){
+        if(typeof loadPyodide!=='function') throw new Error('Pyodide could not load. Check your internet connection and refresh the page.');
+        pyodidePromise=loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});
+      }
+      pyodide=await pyodidePromise;
+      return pyodide;
+    }
+    runBtn.addEventListener('click',async()=>{
+      const source=codeEl.value;
+      if(!source.trim()){setOutput('// No Python source loaded. Check that the assignments folder and files are uploaded.');return;}
+      runBtn.disabled=true;runBtn.textContent='⏳ Running...';
+      document.getElementById('runStatus').textContent='RUNNING';
+      let output='';
+      try{
+        const runtime=await getPyodide();
+        runtime.setStdout({batched:(s)=>{output+=s+'\n';outputEl.textContent=output;}});
+        runtime.setStderr({batched:(s)=>{output+=s+'\n';outputEl.textContent=output;}});
+        runtime.setStdin({stdin:()=>{const value=window.prompt('Python input() — enter a value:');return (value===null?'':value)+'\n';}});
+        // Compatibility shim for assignments written for Windows terminals.
+        // msvcrt key presses are represented by a browser prompt; cls becomes a no-op.
+        const shim=`import sys, types, os\n_msvcrt = types.ModuleType('msvcrt')\ndef _browser_getch():\n    value = input('Menu choice (press a key): ')\n    return (value[:1] if value else '\\n').encode()\n_msvcrt.getch = _browser_getch\n_msvcrt.getche = _browser_getch\n_msvcrt.getc = _browser_getch\nsys.modules['msvcrt'] = _msvcrt\nos.system = lambda *args, **kwargs: 0\n`;
+        await runtime.runPythonAsync(shim+'\n'+source);
+        document.getElementById('runStatus').textContent='COMPLETED';
+        if(!output.trim())setOutput('// Program finished without printed output.');
+      }catch(err){
+        output+='\n'+String(err);
+        setOutput(output,true);
+        document.getElementById('runStatus').textContent='ERROR';
+      }finally{runBtn.disabled=false;runBtn.textContent='▶ Run Python';}
+    });
+    document.getElementById('reloadBtn').addEventListener('click',()=>selectAssignment(selected));
+    document.getElementById('clearBtn').addEventListener('click',()=>{setOutput('// Output cleared.');document.getElementById('runStatus').textContent='READY';});
+    searchEl.addEventListener('input',()=>renderList(searchEl.value));
+    renderList();
+    selectAssignment(assignments[0]);
+  </script>
+</body>
+</html>
